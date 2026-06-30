@@ -1,0 +1,13 @@
+{
+  "itemGroup.project_ares": "Example Mod Tab",
+  "block.project_ares.example_block": "Example Block",
+  "item.project_ares.example_item": "Example Item",
+
+  "project_ares.configuration.title": "Project Ares Configs",
+  "project_ares.configuration.section.project_ares.common.toml": "Project Ares Configs",
+  "project_ares.configuration.section.project_ares.common.toml.title": "Project Ares Configs",
+  "project_ares.configuration.items": "Item List",
+  "project_ares.configuration.logDirtBlock": "Log Dirt Block",
+  "project_ares.configuration.magicNumberIntroduction": "Magic Number Text",
+  "project_ares.configuration.magicNumber": "Magic Number"
+}
