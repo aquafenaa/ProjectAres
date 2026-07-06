@@ -35,11 +35,26 @@ repositories {
         url = "https://api.modrinth.com/maven"
     }
 
+    maven { 
+        url "https://maven.squiddev.cc" 
+        content { 
+            includeGroup("cc.tweaked") 
+        } 
+    }
+
     maven { url = "https://maven.blamejared.com/" }
     maven {
         name = "ModMaven"
         url = "https://modmaven.dev"
     }
+
+    maven {
+		name = 'GeckoLib'
+		url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+		content {
+			includeGroup("software.bernie.geckolib")
+		}
+	}
 
     flatDir { dirs 'libs' } // local jars
 }
@@ -133,16 +148,22 @@ configurations {
 
 dependencies {
     // Local Mods
+    // Figure out problem with cosmoautics, or use Northstar
     implementation fileTree(dir: 'libs', include: ['*.jar'], exclude: ['cosmonautics-*.jar'])
 
     // Create & Addons
     implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
     implementation("maven.modrinth:create-aeronautics:${aeronautics_version}")
+    implementation("maven.modrinth:northstar-redux:${northstar_version}")
+    implementation("maven.modrinth:power-grid:${powergrid_version}")
+    implementation("maven.modrinth:create-deep-seas:${deepseas_version}")
+    implementation("maven.modrinth:create-pipes-n-physics:${pipephysics_version}")
+
 
     // CC: Tweaked
     compileOnly("cc.tweaked:cc-tweaked-${minecraft_version}-core-api:${cct_version}")
-    compileOnly("cc.tweaked:cc-tweaked-${minecraft_version}-neoforge-api:${cct_version}")
-    localRuntime("cc.tweaked:cc-tweaked-${minecraft_version}-neoforge:${cct_version}")
+    compileOnly("cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:${cct_version}")
+    localRuntime("cc.tweaked:cc-tweaked-${minecraft_version}-forge:${cct_version}")
 
     // JEI
     compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
@@ -157,6 +178,8 @@ dependencies {
     implementation("maven.modrinth:cc-sable:${ccsable_version}")
     implementation("maven.modrinth:petrolpark:${petrolpark_version}")
     implementation("maven.modrinth:sable:${sable_version}")
+    implementation("maven.modrinth:architectury-api:${architectury_version}")
+    implementation("software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}")
 
 
 
