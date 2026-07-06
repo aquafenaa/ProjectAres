@@ -23,7 +23,7 @@ public class ProjectAres {
     CreativeModeTab.builder()
     .withTabsBefore(CreativeModeTabs.INGREDIENTS)
     .icon(() -> AllItems.CRUSHED_BAUXITE.get().getDefaultInstance())
-    .title(Component.translatable("Project Ares Items"))
+    .title(Component.translatable("Project Ares"))
     .build()
   );
 

@@ -1,0 +1,16 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "northstar:oxygen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "fluid": "northstar:liquid_oxygen",
+      "amount": 22
+    }
+  ],
+  "heatingRequirement": "cooled"
+}

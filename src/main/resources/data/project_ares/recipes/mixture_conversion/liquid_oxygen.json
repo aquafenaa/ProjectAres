@@ -1,0 +1,28 @@
+{
+  "type": "destroy:mixture_conversion",
+  "ingredients": [
+    {
+      "fluid": "northstar:liquid_oxygen",
+      "amount": 1
+    }
+  ],
+  "results": [
+    {
+      "fluid": "destroy:mixture",
+      "amount": 1,
+      "nbt": {
+        "Mixture": {
+          "TranslationKey": "destroy.chemical.oxygen",
+          "Contents": [
+            {
+              "Molecule": "destroy:oxygen",
+              "Concentration": 0.001,
+              "Temperature": 85,
+              "_comment": "This conversion is not quite right, but it doesn't make the vat explode anymore"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

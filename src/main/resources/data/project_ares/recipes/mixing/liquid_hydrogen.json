@@ -1,0 +1,16 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fluid": "northstar:hydrogen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "fluid": "northstar:liquid_hydrogen",
+      "amount": 3
+    }
+  ],
+  "heatingRequirement": "cooled"
+}

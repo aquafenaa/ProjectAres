@@ -1,4 +1,4 @@
-package dev.aquafenaa.project_ares.mixin;
+package dev.aquafenaa.project_ares.mixin.destroy;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -7,13 +7,13 @@ import org.spongepowered.asm.mixin.Shadow;
 import com.petrolpark.destroy.chemistry.minecraft.MixtureFluid;
 import com.petrolpark.destroy.core.chemistry.vat.VatFluidTankBehaviour;
 
-import dev.aquafenaa.project_ares.compat.NorthstarPlanetCompat;
+import dev.aquafenaa.project_ares.compat.NorthstarDestroyCompat;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
 
-// This is disgusting. I will probably fix this before launch
-@SuppressWarnings("null")
+// This is disgusting. I will maybe fix this before launch (probably a lie)
+@SuppressWarnings("null") // It thinks getLevel() might be null (it's not)
 @Mixin(VatFluidTankBehaviour.class)
 public abstract class VatAtmosphereMixin {
   private VatFluidTankBehaviour self() {
@@ -33,7 +33,7 @@ public abstract class VatAtmosphereMixin {
    * This is very disgusting! Expected to fix before release... Or if not, hi other dev :3
    * 
    * @author aquafenaa
-   * @reason Northstar Compat
+   * @reason Northstar Destroy Compat
    */
   @Overwrite(remap = false)
   public FluidStack flush(float temperature) {
@@ -42,11 +42,11 @@ public abstract class VatAtmosphereMixin {
     FluidStack oldGas = getGasHandler().getFluid();
     getGasHandler().setFluid(MixtureFluid.of(
       vatCapacity - self().getLiquidHandler().getFluidAmount(), 
-      NorthstarPlanetCompat.getPlanetAir(dimension, temperature), String.format("fluid.project_ares.%s_air", dimension.toString())
+      NorthstarDestroyCompat.getPlanetAir(dimension, temperature), String.format("fluid.project_ares.%s_air", dimension.toString())
     ));
 
     /* 
-     * Stupid error with Mixins, Subclasses, and. First ever use for Copilot 
+     * Stupid error with Mixins, Subclasses, and Java. First ever use for Copilot 
      *  
      * Functional code:
      * this.getGasHandler().flushed = true;
@@ -56,7 +56,7 @@ public abstract class VatAtmosphereMixin {
       flushedField.setAccessible(true);
       flushedField.setBoolean(getGasHandler(), true);
     } catch (NoSuchFieldException | IllegalAccessException e) {
-      e.printStackTrace(); // This should not error, but if it does, the feature isn't that important.
+      e.printStackTrace(); // This should not error, but if it does, the code isn't that important.
     }
 
     return oldGas;

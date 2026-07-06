@@ -1,0 +1,20 @@
+{
+  "type": "destroy:electrolysis",
+  "ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "northstar:oxygen",
+      "amount": 100
+    },
+    {
+      "fluid": "northstar:hydrogen",
+      "amount": 100
+    }
+  ],
+  "processingTime": 200
+}
